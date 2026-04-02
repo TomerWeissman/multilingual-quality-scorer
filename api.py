@@ -65,6 +65,19 @@ class ScoreResponse(BaseModel):
     samples: list[SampleResult]
 
 
+@app.get("/")
+def root():
+    return {
+        "name": "Multilingual Data Quality Scorer",
+        "version": "1.0.0",
+        "endpoints": {
+            "/score": "POST - Score text samples",
+            "/health": "GET - Check model status",
+            "/docs": "GET - Interactive API docs",
+        },
+    }
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "model_loaded": ppl_scorer is not None}
